@@ -28,6 +28,7 @@ end
 
 function begin()
     begin_load()
+    begin_load_inventory_data()
 
     if g_is_camera_pos_initialised == false then
         g_is_camera_pos_initialised = true
@@ -49,7 +50,81 @@ function begin()
     g_ui = lib_imgui:create_ui()
 end
 
-function update(screen_w, screen_h, ticks) 
+g_map_dumped = false
+
+function dump_map()
+    if g_map_dumped then
+        return
+    end
+
+    function pv(ctx, tab)
+        for k, v in pairs(tab) do
+            print(string.format("%s %s=%s", ctx, k, v))
+        end
+    end
+
+    function get_tile_blueprint_unlocks(tile)
+        local team = update_get_team(tile:get_team_control())
+        local blueprint_count = tile:get_blueprint_unlock_count()
+        local unlocks = {}
+
+        for i = 0, blueprint_count - 1 do
+            local item = tile:get_blueprint_unlock(i)
+            local item_data = g_item_data[item]
+
+            if item_data ~= nil and team:get() and update_get_resource_item_hidden_facility_production(item) == false and team:get_is_blueprint_unlocked(item) == false then
+                table.insert(unlocks, item_data.name)
+            end
+        end
+
+        return unlocks
+    end
+
+    if update_get_is_focus_local() then
+        g_map_dumped = true
+        print("# Dumping map")
+        local teams = {}
+        local island_count = update_get_tile_count()
+        pv("global", {
+            tick=update_get_logic_tick(),
+            islands=island_count,
+        })
+
+        local vehicle_count = update_get_map_vehicle_count()
+        for i = 0, vehicle_count - 1, 1 do
+            local vehicle = update_get_map_vehicle_by_index(i)
+            if vehicle:get() then
+                local vehicle_team = vehicle:get_team()
+                teams[vehicle_team] = true
+            end
+        end
+
+        for i = 0, island_count - 1, 1 do
+            local island = update_get_tile_by_index(i)
+            if island:get() then
+
+                local island_position = island:get_position_xz()
+                local island_team = island:get_team_control()
+                pv(string.format("tile=%d", i), {
+                    team=island_team,
+                    name=island:get_name(),
+                    x=island_position:x(),
+                    y=island_position:y(),
+                    size=island:get_size():x(),
+                    diff=island:get_difficulty_level(),
+                    type=g_item_categories[island:get_facility_category()].name,
+                })
+                local unlocks = get_tile_blueprint_unlocks(island)
+                pv(string.format("unlock=%d", i), unlocks)
+
+            end
+        end
+
+    end
+end
+
+function update(screen_w, screen_h, ticks)
+    dump_map()
     local this_vehicle = update_get_screen_vehicle()
     update_set_screen_background_type(0)
 
