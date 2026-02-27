@@ -1,0 +1,340 @@
+global islands=28
+global tick=412
+tile=0 x=52267.46484375
+tile=0 type=Large Munitions
+tile=0 diff=4
+tile=0 name=VULCAN
+tile=0 team=0
+tile=0 size=7200.0
+tile=0 y=26238.837890625
+unlock=0 1=Bomb (Light)
+unlock=0 2=Missile (IR)
+unlock=0 3=Cruise Missile
+unlock=0 4=TV-Guided Missile
+unlock=0 5=Bomb (Heavy)
+unlock=0 6=Missile (AA)
+unlock=0 7=Torpedo
+unlock=0 8=Torpedo (Countermeasure)
+unlock=0 9=Bomb (Medium)
+unlock=0 10=Missile (Laser)
+unlock=0 11=Rocket
+unlock=0 12=Torpedo (Noise)
+tile=1 x=44802.39453125
+tile=1 type=Utility
+tile=1 diff=3
+tile=1 name=ELWOOD
+tile=1 team=0
+tile=1 size=6437.0185546875
+tile=1 y=1656.0563964844
+unlock=1 1=Observation Camera
+unlock=1 2=Gimbal Camera
+unlock=1 3=Radar (AWACS)
+unlock=1 4=Radar
+unlock=1 5=Smoke Launcher (Stream)
+unlock=1 6=Virus Module
+unlock=1 7=Actuated Camera
+unlock=1 8=Fuel Tank (Aircraft)
+unlock=1 9=Sonic Pulse Generator
+unlock=1 10=Smoke Launcher (Explosive)
+unlock=1 11=Deployable Droid
+tile=2 x=19959.837890625
+tile=2 type=Air Chassis
+tile=2 diff=2
+tile=2 name=BYRNE
+tile=2 team=0
+tile=2 size=6221.1254882812
+tile=2 y=36424.6953125
+unlock=2 1=Petrel Chassis
+unlock=2 2=Albatross Chassis
+unlock=2 3=Razorbill Chassis
+tile=3 x=53106.6015625
+tile=3 type=Small Munitions
+tile=3 diff=3
+tile=3 name=CEREBUS
+tile=3 team=0
+tile=3 size=6823.3623046875
+tile=3 y=52385.38671875
+unlock=3 1=Ammo (30mm)
+unlock=3 2=Ammo (20mm)
+unlock=3 3=Ammo (120mm Shell)
+unlock=3 4=Ammo (Sonic Pulse)
+unlock=3 5=Ammo (40mm)
+unlock=3 6=Ammo (Flare)
+unlock=3 7=Ammo (100mm)
+unlock=3 8=Ammo (160mm Shell)
+unlock=3 9=Ammo (Smoke)
+tile=4 x=410.16876220703
+tile=4 type=Fuel
+tile=4 diff=2
+tile=4 name=CHARISSA
+tile=4 team=0
+tile=4 size=6014.7470703125
+tile=4 y=38752.40234375
+unlock=4 1=Fuel (1000L)
+tile=5 x=10671.223632812
+tile=5 type=Warehouse
+tile=5 diff=1
+tile=5 name=DUESSA
+tile=5 team=1
+tile=5 size=4000.0
+tile=5 y=5183.5078125
+tile=6 x=13089.192382812
+tile=6 type=Large Munitions
+tile=6 diff=1
+tile=6 name=SOCRATES
+tile=6 team=0
+tile=6 size=6187.9516601562
+tile=6 y=17855.546875
+unlock=6 1=Bomb (Medium)
+unlock=6 2=Missile (Laser)
+unlock=6 3=Rocket
+unlock=6 4=Torpedo (Noise)
+unlock=6 5=Bomb (Light)
+unlock=6 6=Missile (IR)
+unlock=6 7=Cruise Missile
+unlock=6 8=TV-Guided Missile
+unlock=6 9=Bomb (Heavy)
+unlock=6 10=Missile (AA)
+unlock=6 11=Torpedo
+unlock=6 12=Torpedo (Countermeasure)
+tile=7 x=57183.2109375
+tile=7 type=Fuel
+tile=7 diff=3
+tile=7 name=GENETIX
+tile=7 team=0
+tile=7 size=6672.8583984375
+tile=7 y=37529.9140625
+unlock=7 1=Fuel (1000L)
+tile=8 x=12032.47265625
+tile=8 type=Surface Chassis
+tile=8 diff=3
+tile=8 name=EDGELEY
+tile=8 team=0
+tile=8 size=6899.046875
+tile=8 y=46190.51953125
+unlock=8 1=Seal Chassis
+unlock=8 2=Mule Chassis
+unlock=8 3=Walrus Chassis
+tile=9 x=69795.515625
+tile=9 type=Turrets
+tile=9 diff=3
+tile=9 name=TOKAMAK
+tile=9 team=0
+tile=9 size=6858.7578125
+tile=9 y=34663.8125
+unlock=9 1=Rocket Pod
+unlock=9 2=Flare Launcher
+unlock=9 3=40mm Turret
+unlock=9 4=30mm Turret
+unlock=9 5=20mm CIWS Turret
+unlock=9 6=100mm Battle Cannon
+unlock=9 7=100mm Heavy Cannon
+unlock=9 8=20mm Autocannon
+unlock=9 9=IR Missile Launcher
+unlock=9 10=120mm Artillery Gun
+unlock=9 11=30mm Gimbal Turret
+tile=10 x=42541.3359375
+tile=10 type=Barge
+tile=10 diff=2
+tile=10 name=AVERNUS
+tile=10 team=0
+tile=10 size=6087.3583984375
+tile=10 y=13978.209960938
+unlock=10 1=Logistics Barge
+tile=11 x=7192.8588867188
+tile=11 type=Barge
+tile=11 diff=2
+tile=11 name=ACHERON
+tile=11 team=0
+tile=11 size=6270.482421875
+tile=11 y=58072.43359375
+tile=12 x=23664.822265625
+tile=12 type=Small Munitions
+tile=12 diff=1
+tile=12 name=MAGMA
+tile=12 team=0
+tile=12 size=5520.2587890625
+tile=12 y=11078.556640625
+unlock=12 1=Ammo (Flare)
+unlock=12 2=Ammo (100mm)
+unlock=12 3=Ammo (160mm Shell)
+unlock=12 4=Ammo (Smoke)
+unlock=12 5=Ammo (30mm)
+unlock=12 6=Ammo (20mm)
+unlock=12 7=Ammo (120mm Shell)
+unlock=12 8=Ammo (Sonic Pulse)
+unlock=12 9=Ammo (40mm)
+tile=13 x=82109.5546875
+tile=13 type=Barge
+tile=13 diff=2
+tile=13 name=IGNEOUS
+tile=13 team=0
+tile=13 size=5819.5092773438
+tile=13 y=38133.140625
+tile=14 x=14659.12890625
+tile=14 type=Barge
+tile=14 diff=2
+tile=14 name=ODRACIR
+tile=14 team=0
+tile=14 size=6319.494140625
+tile=14 y=67971.3671875
+unlock=14 1=Logistics Barge
+tile=15 x=22461.16015625
+tile=15 type=Surface Chassis
+tile=15 diff=2
+tile=15 name=NAIADES
+tile=15 team=0
+tile=15 size=6369.9072265625
+tile=15 y=77810.2265625
+unlock=15 1=Walrus Chassis
+unlock=15 2=Seal Chassis
+unlock=15 3=Bear Chassis
+tile=16 x=58325.015625
+tile=16 type=Large Munitions
+tile=16 diff=1
+tile=16 name=BEACON
+tile=16 team=0
+tile=16 size=6898.453125
+tile=16 y=64497.0859375
+unlock=16 1=Bomb (Heavy)
+unlock=16 2=Missile (AA)
+unlock=16 3=Torpedo
+unlock=16 4=Torpedo (Countermeasure)
+unlock=16 5=Bomb (Medium)
+unlock=16 6=Missile (Laser)
+unlock=16 7=Rocket
+unlock=16 8=Torpedo (Noise)
+unlock=16 9=Bomb (Light)
+unlock=16 10=Missile (IR)
+unlock=16 11=Cruise Missile
+unlock=16 12=TV-Guided Missile
+tile=17 x=19670.41796875
+tile=17 type=Barge
+tile=17 diff=2
+tile=17 name=DIONYSIUS
+tile=17 team=0
+tile=17 size=6136.3427734375
+tile=17 y=56408.43359375
+tile=18 x=36424.6953125
+tile=18 type=Surface Chassis
+tile=18 diff=4
+tile=18 name=BACCHUS
+tile=18 team=0
+tile=18 size=7200.0
+tile=18 y=50719.078125
+unlock=18 1=Bear Chassis
+unlock=18 2=Walrus Chassis
+unlock=18 3=Mule Chassis
+tile=19 x=72848.46875
+tile=19 type=Air Chassis
+tile=19 diff=2
+tile=19 name=BELTEMPEST
+tile=19 team=0
+tile=19 size=5946.9599609375
+tile=19 y=46992.58203125
+unlock=19 1=Albatross Chassis
+unlock=19 2=Manta Chassis
+unlock=19 3=Petrel Chassis
+tile=20 x=70962.9140625
+tile=20 type=Warehouse
+tile=20 diff=1
+tile=20 name=BARDLAND
+tile=20 team=2
+tile=20 size=4000.0
+tile=20 y=64060.87109375
+unlock=20 1=Needlefish (CIWS)
+unlock=20 2=Needlefish (Gun)
+unlock=20 3=Needlefish (Torpedo)
+unlock=20 4=Needlefish (Missile)
+tile=21 x=61150.99609375
+tile=21 type=Air Chassis
+tile=21 diff=3
+tile=21 name=BEDROCK
+tile=21 team=0
+tile=21 size=6572.5869140625
+tile=21 y=17524.57421875
+unlock=21 1=Manta Chassis
+unlock=21 2=Razorbill Chassis
+unlock=21 3=Albatross Chassis
+tile=22 x=84218.140625
+tile=22 type=Utility
+tile=22 diff=2
+tile=22 name=GRANITE
+tile=22 team=0
+tile=22 size=6270.962890625
+tile=22 y=52003.3984375
+unlock=22 1=Actuated Camera
+unlock=22 2=Fuel Tank (Aircraft)
+unlock=22 3=Sonic Pulse Generator
+unlock=22 4=Smoke Launcher (Explosive)
+unlock=22 5=Deployable Droid
+unlock=22 6=Observation Camera
+unlock=22 7=Gimbal Camera
+unlock=22 8=Radar (AWACS)
+unlock=22 9=Radar
+unlock=22 10=Smoke Launcher (Stream)
+unlock=22 11=Virus Module
+tile=23 x=36457.76171875
+tile=23 type=Barge
+tile=23 diff=3
+tile=23 name=HYTAC
+tile=23 team=0
+tile=23 size=6591.017578125
+tile=23 y=63241.0078125
+unlock=23 1=Logistics Barge
+tile=24 x=24811.255859375
+tile=24 type=Turrets
+tile=24 diff=3
+tile=24 name=MNEMONIC
+tile=24 team=0
+tile=24 size=6404.4150390625
+tile=24 y=23573.439453125
+unlock=24 1=30mm Turret
+unlock=24 2=20mm CIWS Turret
+unlock=24 3=100mm Battle Cannon
+unlock=24 4=100mm Heavy Cannon
+unlock=24 5=20mm Autocannon
+unlock=24 6=IR Missile Launcher
+unlock=24 7=120mm Artillery Gun
+unlock=24 8=30mm Gimbal Turret
+unlock=24 9=Rocket Pod
+unlock=24 10=Flare Launcher
+unlock=24 11=40mm Turret
+tile=25 x=74089.859375
+tile=25 type=Air Chassis
+tile=25 diff=3
+tile=25 name=STORM
+tile=25 team=0
+tile=25 size=7437.009765625
+tile=25 y=18970.041015625
+unlock=25 1=Razorbill Chassis
+unlock=25 2=Petrel Chassis
+unlock=25 3=Manta Chassis
+tile=26 x=44867.65625
+tile=26 type=Surface Chassis
+tile=26 diff=2
+tile=26 name=TERMINUS
+tile=26 team=0
+tile=26 size=6166.736328125
+tile=26 y=73341.2578125
+unlock=26 1=Mule Chassis
+unlock=26 2=Bear Chassis
+unlock=26 3=Seal Chassis
+tile=27 x=46133.04296875
+tile=27 type=Turrets
+tile=27 diff=1
+tile=27 name=THERMOPYLAE
+tile=27 team=0
+tile=27 size=5440.1215820312
+tile=27 y=85918.2109375
+unlock=27 1=20mm Autocannon
+unlock=27 2=IR Missile Launcher
+unlock=27 3=120mm Artillery Gun
+unlock=27 4=30mm Gimbal Turret
+unlock=27 5=Rocket Pod
+unlock=27 6=Flare Launcher
+unlock=27 7=40mm Turret
+unlock=27 8=30mm Turret
+unlock=27 9=20mm CIWS Turret
+unlock=27 10=100mm Battle Cannon
+unlock=27 11=100mm Heavy Cannon

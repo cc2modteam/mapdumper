@@ -53,13 +53,11 @@ end
 g_map_dumped = false
 
 function dump_map()
-    if g_map_dumped then
-        return
-    end
+    local lines = {}
 
     function pv(ctx, tab)
         for k, v in pairs(tab) do
-            print(string.format("%s %s=%s", ctx, k, v))
+            table.insert(lines, string.format("%s %s=%s", ctx, k, v))
         end
     end
 
@@ -83,6 +81,7 @@ function dump_map()
     if update_get_is_focus_local() then
         g_map_dumped = true
         print("# Dumping map")
+
         local teams = {}
         local island_count = update_get_tile_count()
         pv("global", {
@@ -120,11 +119,19 @@ function dump_map()
             end
         end
 
+        -- allocate a big buffer and put it on the clipboard
+        local output = ""
+        for _, v in ipairs(lines) do
+            output = output .. v .. "\n"
+        end
+        update_ui_event("copy_to_clipboard", output)
+
+
     end
 end
 
 function update(screen_w, screen_h, ticks)
-    dump_map()
+
     local this_vehicle = update_get_screen_vehicle()
     update_set_screen_background_type(0)
 
@@ -243,6 +250,7 @@ function update(screen_w, screen_h, ticks)
             window.label_bias = 0.9
             
             ui:header(update_get_loc(e_loc.upp_map_mode))
+
             if ui:checkbox(update_get_loc(e_loc.upp_cartographic), g_map_render_mode == 1, true) then g_map_render_mode = 1 end
             if ui:checkbox(update_get_loc(e_loc.upp_wind), g_map_render_mode == 2, true) then g_map_render_mode = 2 end
             if ui:checkbox(update_get_loc(e_loc.upp_precipitation), g_map_render_mode == 3, true) then g_map_render_mode = 3 end
@@ -264,7 +272,7 @@ function update(screen_w, screen_h, ticks)
         update_add_ui_interaction_special(update_get_loc(e_loc.interaction_navigate), e_ui_interaction_special.gamepad_dpad_ud)
 
         if this_vehicle:get() and this_vehicle:get_dock_state() == e_vehicle_dock_state.docked then
-            local window = ui:begin_window(update_get_loc(e_loc.upp_carrier) .. "###launch", 10, 20, screen_w - 20, screen_h - 40, atlas_icons.column_pending, true, 2)
+            local window = ui:begin_window(update_get_loc(e_loc.upp_carrier) .. "###launch", 10, 20, screen_w - 20, screen_h - 10, atlas_icons.column_pending, true, 2)
             window.label_bias = 0.15
 
             ui:header(update_get_loc(e_loc.upp_status))
@@ -295,6 +303,10 @@ function update(screen_w, screen_h, ticks)
                 g_boot_counter = 30
                 g_is_deploy_carrier_triggered = true
                 update_launch_carrier(this_vehicle:get_id())
+            end
+
+            if imgui_list_item_blink(ui, "Copy Map", true) then
+                dump_map()
             end
 
             ui:end_window()
