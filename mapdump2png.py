@@ -18,6 +18,18 @@ COLORS = {
     4: "purple",
 }
 
+ICONS = {
+    "Air": "map_icon_factory_chassis_air.png",
+    "Barge": "map_icon_factory_barge.png",
+    "Fuel": "map_icon_factory_fuel.png",
+    "Large": "map_icon_factory_large_munitions.png",
+    "Small": "map_icon_factory_small_munitions.png",
+    "Surface": "map_icon_factory_chassis_land.png",
+    "Turrets": "map_icon_factory_turrets.png",
+    "Utility": "map_icon_factory_utility.png",
+    "Warehouse": "map_icon_warehouse.png",
+}
+
 
 class Map:
     def __init__(self, tiles: List["Island"], scale = 0.01):
@@ -27,11 +39,13 @@ class Map:
         self.margin = 10000  # 10km buffer around edges
         self.origin = (self.west, self.south)
 
-        self.canvas = Image.new("RGB",
+        self.canvas = Image.new("RGBA",
                                 (
                                     int(self.width * self.scale),
                                     int(self.height * self.scale)
-                                ))
+                                ),
+                                color="black"
+                                )
 
     def m2i(self, mpos) -> tuple[int, int]:
         mx, my = mpos
@@ -58,11 +72,17 @@ class Map:
         isw = self.m2i((tw, ts))
         color = COLORS[tile.team]
         drw.rounded_rectangle([inw, ise], fill=color, radius=16)
-        drw.text(isw, tile.name, fill="white", font=self.font)
+        drw.text(isw, f"{tile.name}", fill="white", font=self.font)
+        drw.text((isw[0], isw[1] + 16), f"({tile.diff})", fill="white", font=self.font)
+        icon_pos = (isw[0] - 24, isw[1])
+        icon = Image.open(ICONS[tile.type])
+        icon = icon.resize((20, 20), resample=Image.Resampling.NEAREST)
+        self.canvas.paste(icon, box=icon_pos, mask=icon)
+
 
     def render(self):
         # draw the map
-        drw = ImageDraw.Draw(self.canvas, "RGB")
+        drw = ImageDraw.Draw(self.canvas, "RGBA")
         mh = self.height
         mw = self.width
         s = self.south
