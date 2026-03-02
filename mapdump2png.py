@@ -5,10 +5,11 @@ Render a png from a mapdump text file
 from pathlib import Path
 from typing import List
 from argparse import ArgumentParser
+from io import StringIO
 from PIL import Image, ImageDraw, ImageFont
 
 parser = ArgumentParser(description=__doc__)
-parser.add_argument("FILE", type=Path, help="Map dump file")
+parser.add_argument("--file", type=Path, help="Map dump file")
 
 COLORS = {
     0: "red",
@@ -194,15 +195,27 @@ class Island:
         return tiles
 
 
-
+def tk_clipboard_get():
+    from tkinter import Tk
+    win = Tk()
+    print("Reading map from clipboard..")
+    win.geometry("10x10")
+    # Get the data from the clipboard
+    cliptext = win.clipboard_get()
+    win.destroy()
+    return cliptext
 
 
 
 def main():
     opts = parser.parse_args()
 
-    with opts.FILE.open("r") as fd:
-        tiles = Island.parse(fd)
+    if opts.file:
+        with opts.file.open("r") as fd:
+            tiles = Island.parse(fd)
+    else:
+        string = StringIO(tk_clipboard_get())
+        tiles = Island.parse(string)
 
     m = Map(tiles)
 
