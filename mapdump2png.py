@@ -74,7 +74,7 @@ class Map:
         color = COLORS[tile.team]
         drw.rounded_rectangle([inw, ise], fill=color, radius=16)
         drw.text(isw, f"{tile.name}", fill="white", font=self.font)
-        drw.text((isw[0], isw[1] + 16), f"({tile.diff})", fill="white", font=self.font)
+        drw.text((isw[0], isw[1] + 18), f"({tile.diff})", fill="white", font=self.font)
         icon_pos = (isw[0] - 24, isw[1])
         icon = Image.open(ICONS[tile.type])
         icon = icon.resize((20, 20), resample=Image.Resampling.NEAREST)
