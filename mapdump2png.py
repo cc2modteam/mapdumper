@@ -109,6 +109,7 @@ class Map:
             )
 
         for tile in self.tiles:
+            print(tile.name)
             self.draw_tile(drw, tile)
 
         self.canvas.show()
@@ -191,7 +192,7 @@ class Island:
                             elif isinstance(getattr(tile, p), float):
                                 value = float(v)
                             setattr(tile, p, value)
-
+        tiles.append(tile)
         return tiles
 
 
